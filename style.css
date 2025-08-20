@@ -1,0 +1,181 @@
+ :root{
+    --grad-start:#ff8ec7; --grad-mid1:#ffd166; --grad-mid2:#7dd3fc; --grad-end:#a78bfa;
+    --text:#ffffff; --shadow: rgba(0,0,0,.35);
+    --blur: 20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color:var(--text);
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-mid1),var(--grad-mid2),var(--grad-end));
+    background-size:300% 100%;
+    animation:bgShift 18s ease-in-out infinite;
+    overflow:hidden;
+  }
+  @keyframes bgShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* Single full-screen section that hosts both screens */
+  .stage{
+    position:relative;
+    height:100svh;
+    width:100%;
+    display:grid;
+    place-items:center;
+    isolation:isolate;
+  }
+
+  /* Background video layer for the wishes screen */
+  .bg-video{
+    position:absolute; inset:0; z-index:-2;
+    object-fit:cover; width:100%; height:100%; filter:brightness(.55) saturate(1.2);
+    opacity:0; transition:opacity .6s ease;
+  }
+  .stage.revealed .bg-video{ opacity:1; }
+
+  /* Glass overlay for readability */
+  .glass{
+    position:absolute; inset:0; z-index:-1;
+    backdrop-filter: blur(var(--blur));
+    background: radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,.10), rgba(0,0,0,.15));
+    opacity:.8;
+  }
+
+  /* Screens */
+  .screen{ position:absolute; inset:0; display:grid; place-items:center; padding:clamp(16px,3vw,32px); }
+  .screen--intro{ transition:opacity .6s ease, transform .6s ease; }
+  .screen--wishes{ opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .6s ease, transform .6s ease; }
+  .stage.revealed .screen--intro{ opacity:0; transform:translateY(-10px); pointer-events:none; }
+  .stage.revealed .screen--wishes{ opacity:1; transform:translateY(0); pointer-events:auto; }
+
+  /* Intro content */
+  .card{
+    text-align:center; max-width:min(720px, 92vw);
+    padding: clamp(20px, 5vw, 48px);
+    border-radius:28px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 20px 60px var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+  h1{
+    font-size:clamp(28px, 6vw, 56px);
+    line-height:1.1; margin:0 0 12px;
+    text-shadow: 0 6px 24px rgba(0,0,0,.25);
+  }
+  .sub{
+    font-size:clamp(14px, 2.7vw, 18px);
+    opacity:.9; margin-bottom:28px;
+  }
+  .btn{
+    appearance:none; border:0; cursor:pointer;
+    padding:16px 28px; border-radius:14px; font-weight:700; letter-spacing:.3px;
+    background:linear-gradient(90deg,#ff4d9d,#ff7b72,#ffc857);
+    color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transform:translateZ(0);
+    transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(0,0,0,.45); filter:saturate(1.2) }
+  .btn:active{ transform:translateY(0) scale(.98) }
+
+  /* Fun bouncing arrow */
+  .arrow{margin-top:16px; opacity:.9; animation:float 2.2s ease-in-out infinite}
+  @keyframes float{
+    0%,100%{ transform:translateY(0) }
+    50%{ transform:translateY(-8px) }
+  }
+
+  /* Wishes screen layout */
+  .wishes-wrap{
+    width:min(1100px, 94vw);
+    display:grid; gap:24px;
+    grid-template-columns: 1.1fr .9fr;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .wishes-wrap{ grid-template-columns:1fr; }
+  }
+
+  .typewriter{
+    font-size: clamp(26px, 5.5vw, 52px);
+    font-weight:800;
+    line-height:1.15;
+    text-shadow:0 8px 30px rgba(0,0,0,.35);
+    white-space:nowrap; overflow:hidden;
+  }
+  .typewriter .fixed{opacity:.95}
+  .typewriter .cursor{
+    display:inline-block; width:.1em; margin-left:.1em;
+    background: currentColor; animation: blink 1s steps(1,end) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0 } }
+
+  .quotes {
+  margin-top: 20px;
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 500;
+  color: #fff;
+  text-align: left;
+  min-height: 60px; /* prevent layout shift */
+}
+
+.quote {
+  display: none;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid rgba(255,255,255,0.75); /* blinking cursor */
+  animation: typing 3s steps(40, end), blink .8s step-end infinite;
+}
+
+.quote.active {
+  display: inline-block;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+
+  /* Carousel */
+  .carousel{
+    position:relative; width:100%; aspect-ratio: 16/10; border-radius:22px; overflow:hidden;
+    box-shadow:0 20px 60px var(--shadow); background:rgba(0,0,0,.2);
+  }
+  .carousel img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transform:scale(1.06);
+    transition: opacity .9s ease, transform 1.8s ease;
+  }
+  .carousel img.active{ opacity:1; transform:scale(1.0); }
+
+  /* Floating balloons (unique sprinkle) */
+  .balloon{
+    position:absolute; bottom:-10vh; font-size:clamp(22px, 4vw, 34px);
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.2));
+    animation:rise linear infinite;
+    opacity:.9;
+  }
+  @keyframes rise{ to{ transform:translateY(-120vh)} }
+  .b1{left:8%; animation-duration:16s}
+  .b2{left:22%; animation-duration:19s; animation-delay:2s}
+  .b3{left:48%; animation-duration:17s; animation-delay:4s}
+  .b4{left:72%; animation-duration:20s; animation-delay:1s}
+  .b5{left:88%; animation-duration:18s; animation-delay:3s}
+
+  /* Confetti canvas */
+  canvas#confetti{ position:fixed; inset:0; pointer-events:none; z-index:9 }
+
+  /* Tiny helper row */
+  .mini{
+    font-size:12px; opacity:.8; margin-top:10px;
+  }
