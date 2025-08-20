@@ -1,68 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>🎉 Birthday Surprise</title>
-<style>
- <link rel="stylesheet" type="texxt/css" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Birthday Surprise</title>
 
-</style>
+  <!-- ✅ Fix: Move the <link> tag outside <style> -->
+  <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
+
 <body>
+  <canvas id="confetti"></canvas>
 
-<canvas id="confetti"></canvas>
+  <section class="stage" id="stage">
+    <video id="bgVideo" class="bg-video" src="video.mp4" playsinline muted loop></video>
+    <div class="glass" aria-hidden="true"></div>
 
-<section class="stage" id="stage">
-  <video id="bgVideo" class="bg-video" src="video.mp4" playsinline muted loop></video>
-  <div class="glass" aria-hidden="true"></div>
-
-  <!-- INTRO (Screen 1) -->
-  <div class="screen screen--intro" id="intro">
-    <div class="card">
-      <h1>Tap to open your surprise 🎁</h1>
-      <p class="sub">We added music, memories, and a little magic. Ready?</p>
-      <button class="btn" id="openBtn">Open the Surprise ✨</button>
-      <div class="arrow">⬇</div>
-      <div class="mini">Sound will start after you tap • Video background included</div>
-    </div>
-  </div>
-
-  <!-- WISHES (Screen 2) -->
-  <div class="screen screen--wishes" id="wishes">
-    <div class="wishes-wrap">
-      <div>
-        <div class="typewriter">
-          <span class="fixed">Happy Birthday </span><span id="tw-word"></span><span class="cursor"></span>
-        </div>
-        <div class="quotes" id="quotes">
-          <div class="quote active">“Count your life by smiles, not tears.”</div>
-          <div class="quote">“May your day be full of love, laughter & cake.”</div>
-          <div class="quote">“Another year older, another year bolder.”</div>
-          <div class="quote">“Keep shining—today is all about you!”</div>
-        </div>
-      </div>
-
-      <div class="carousel" id="carousel">
-        <img src="https://picsum.photos/id/1011/1200/800" class="active" alt="Memory 1">
-        <img src="https://picsum.photos/id/1015/1200/800" alt="Memory 2">
-        <img src="https://picsum.photos/id/1021/1200/800" alt="Memory 3">
-        <img src="https://picsum.photos/id/1035/1200/800" alt="Memory 4">
+    <!-- INTRO (Screen 1) -->
+    <div class="screen screen--intro" id="intro">
+      <div class="card">
+        <h1>Tap to open your surprise 🎁</h1>
+        <p class="sub">We added music, memories, and a little magic. Ready?</p>
+        <button class="btn" id="openBtn">Open the Surprise ✨</button>
+        <div class="arrow">⬇</div>
+        <div class="mini">Sound will start after you tap • Video background included</div>
       </div>
     </div>
 
-    <!-- Floating balloons -->
-    <div class="balloon b1">💕💕💕💕💕</div>
-    <div class="balloon b2">💕💕💕💕💕</div>
-    <div class="balloon b3">💕💕💕💕💕</div>
-    <div class="balloon b4">💕💕💕💕💕</div>
-    <div class="balloon b5">💕💕💕💕💕</div>
-  </div>
-</section>
+    <!-- WISHES (Screen 2) -->
+    <div class="screen screen--wishes" id="wishes">
+      <div class="wishes-wrap">
+        <div>
+          <div class="typewriter">
+            <span class="fixed">Happy Birthday </span><span id="tw-word"></span><span class="cursor"></span>
+          </div>
+          <div class="quotes" id="quotes">
+            <div class="quote active">“Count your life by smiles, not tears.”</div>
+            <div class="quote">“May your day be full of love, laughter & cake.”</div>
+            <div class="quote">“Another year older, another year bolder.”</div>
+            <div class="quote">“Keep shining—today is all about you!”</div>
+          </div>
+        </div>
 
-<!-- Background song (starts after click) -->
-<audio id="bgSong" src="audio.mp3" preload="auto" loop></audio>
+        <div class="carousel" id="carousel">
+          <img src="https://picsum.photos/id/1011/1200/800" class="active" alt="Memory 1">
+          <img src="https://picsum.photos/id/1015/1200/800" alt="Memory 2">
+          <img src="https://picsum.photos/id/1021/1200/800" alt="Memory 3">
+          <img src="https://picsum.photos/id/1035/1200/800" alt="Memory 4">
+        </div>
+      </div>
 
-<script src="script.js" defer></script>
+      <!-- Floating balloons -->
+      <div class="balloon b1">💕💕💕💕💕</div>
+      <div class="balloon b2">💕💕💕💕💕</div>
+      <div class="balloon b3">💕💕💕💕💕</div>
+      <div class="balloon b4">💕💕💕💕💕</div>
+      <div class="balloon b5">💕💕💕💕💕</div>
+    </div>
+  </section>
+
+  <!-- Background song (starts after click) -->
+  <audio id="bgSong" src="audio.mp3" preload="auto" loop></audio>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
